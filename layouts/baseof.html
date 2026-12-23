@@ -8,6 +8,8 @@
     try {
       var theme = localStorage.getItem("theme");
       if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      var font = localStorage.getItem("font");
+      if (/^(sans|lora|merriweather|pt-serif|domine)$/.test(font)) document.documentElement.dataset.font = font;
     } catch (e) {}
   </script>
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
@@ -20,7 +22,7 @@
     <link rel="apple-touch-icon" href="{{ $touch.RelPermalink }}">
   {{ end }}
   {{ with (site.GetPage "/posts").OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
-  {{ $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+  {{ $css := slice (resources.Get "css/fonts.css") (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{ partial "opengraph.html" . }}
 </head>
@@ -31,6 +33,7 @@
       {{ range site.Menus.main }}
         <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{ end }}
+      {{ partial "font-toggle.html" . }}
       {{ partial "theme-toggle.html" . }}
     </nav>
   </header>

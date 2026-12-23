@@ -1,0 +1,48 @@
+{{/* Lets the reader pick the page font and remembers the choice; the default is the system serif.
+     Each option is drawn in its own font, so opening the menu downloads the web fonts it shows. */}}
+{{ $fonts := slice
+  (dict "key" "serif" "name" "Serif")
+  (dict "key" "sans" "name" "Sans-serif")
+  (dict "key" "lora" "name" "Lora")
+  (dict "key" "merriweather" "name" "Merriweather")
+  (dict "key" "pt-serif" "name" "PT Serif")
+  (dict "key" "domine" "name" "Domine")
+}}
+<div class="font-picker">
+  <button class="font-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="font-menu" aria-label="Choose font" title="Choose font">Aa</button>
+  <div class="font-menu" id="font-menu" role="group" aria-label="Font" hidden>
+    {{ range $fonts }}
+    <button type="button" data-font="{{ .key }}" aria-pressed="false">{{ .name }}</button>
+    {{ end }}
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.querySelector(".font-toggle");
+    var menu = document.getElementById("font-menu");
+    var options = menu.querySelectorAll("button");
+    function mark() {
+      var current = root.dataset.font || "serif";
+      options.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.font === current); });
+    }
+    function open(show) {
+      menu.hidden = !show;
+      toggle.setAttribute("aria-expanded", show);
+    }
+    mark();
+    toggle.addEventListener("click", function () { open(menu.hidden); });
+    options.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var font = b.dataset.font;
+        if (font === "serif") delete root.dataset.font; else root.dataset.font = font;
+        try { font === "serif" ? localStorage.removeItem("font") : localStorage.setItem("font", font); } catch (e) {}
+        mark();
+        open(false);
+        toggle.focus();
+      });
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".font-picker")) open(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { open(false); toggle.focus(); } });
+  })();
+</script>
