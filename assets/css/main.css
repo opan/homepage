@@ -238,3 +238,11 @@ pre { overflow-x: auto; padding: 1rem; border-radius: 6px; background: var(--cod
 .font-menu [data-font="merriweather"] { font-family: "Merriweather", var(--font-serif); }
 .font-menu [data-font="pt-serif"] { font-family: "PT Serif", var(--font-serif); }
 .font-menu [data-font="domine"] { font-family: "Domine", var(--font-serif); }
+
+/* Share links at the end of a post */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; margin: 3rem 0 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.share a, .share button { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); background: none; border: 0; padding: 0; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.share a:hover, .share button:hover { color: var(--fg); }
+.share svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.share svg.lucide { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.share-copied { color: var(--accent); }

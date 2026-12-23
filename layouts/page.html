@@ -10,5 +10,6 @@
     {{ end }}
   </header>
   <div class="prose">{{ .Content }}</div>
+  {{ if eq .Section "posts" }}{{ partial "share.html" . }}{{ end }}
 </article>
 {{ end }}

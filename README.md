@@ -16,6 +16,8 @@ hugo --gc --minify    # build into public/
 - **Post:** `hugo new posts/my-post.md`, write Markdown, remove `draft: true`.
   For a post with images, make a folder instead (`content/posts/my-post/index.md`
   with the images next to it) and use `{{< figure src="photo.jpg" caption="…" >}}`.
+  Optional `description:` in the front matter is the link-preview text (defaults to the post's
+  opening lines). Posts end with share links (`layouts/_partials/share.html`).
 - **Project:** add `content/projects/<name>/index.md` with `title`, `tagline`,
   `weight` (order), `live`, `repo`, `stack`, and a `cover.png` screenshot.
 - **About text:** `content/_index.md`. Avatar: `assets/images/avatar.jpg`.
