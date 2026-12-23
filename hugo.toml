@@ -1,8 +1,10 @@
 baseURL = 'https://opanmustopah.com/'
 locale = 'en'
 title = 'Opan Mustopah'
-disableKinds = ['taxonomy', 'term']
+# disableKinds = ['taxonomy', 'term']
 enableRobotsTXT = true
+[taxonomy]
+  tag = 'tags'
 
 [params]
   description = 'Software engineer. I write about Go, my homelab, and the small apps I build.'
