@@ -7,7 +7,7 @@ enableRobotsTXT = true
   tag = 'tags'
 
 [params]
-  description = 'Software engineer. I write about Go, my homelab, and the small apps I build.'
+  description = 'Software engineer. I write about software engineering, my homelab, and the small apps I build.'
   github = 'opan'
   linkedin = 'opanmustopah'
   x = 'opan_mustopah'
