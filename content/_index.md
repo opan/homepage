@@ -1,7 +1,7 @@
 ---
 title: Home
-description: Software engineer. I write about Go, my homelab, and the small apps I build.
+description: Software engineer. I write about software engineering, my homelab, and the small apps I build.
 ---
-Hi, I'm **Opan**, a software engineer who writes mostly Go (and some Ruby).
+Hi, I'm **Opan**, a software engineer at GoTo Financial who currently works closely with cloud infrastructure.
 
-I build small web apps that solve problems for me and the people around me, and I run them myself on a homelab. This is where I write about that and show what I've built.
+I also build small apps that solve my problems (and hopefully other people's too), and I run them myself on a homelab.
