@@ -3,6 +3,7 @@ title: "Meninggal Di Indonesia Itu Mahal"
 date: 2026-12-23T15:02:50+07:00
 draft: false
 tags: [opini, personal]
+lang: id
 ---
 
 Kurang lebih 2 tahun kebelakang, saya sudah 3 kali merasakan “ditinggal pergi” oleh orang-orang terdekat saya. Yang pertama, disekitar awal tahun 2025, tepat 1 minggu sebelum hari lebaran, Ibu saya meniggal dunia. Yang membuat saya sangat terpukul adalah 2 hari sebelumnya, kami melaksanakan buka bersama dirumah saya. Yang kedua, belum genap 1 tahun sepeninggal Ibu saya, Bapak saya meninggal dunia. Yang ketiga dan baru sekitar 1 bulan yang lalu, Bapak mertua saya meninggal dunia.

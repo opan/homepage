@@ -2,6 +2,9 @@ baseURL = 'https://opanmustopah.com/'
 locale = 'en'
 title = 'Opan Mustopah'
 enableRobotsTXT = true
+# Last-modified dates come from git (sitemap <lastmod>, JSON-LD dateModified, "Updated" on posts);
+# CI checks out the full history for this (fetch-depth: 0 in deploy.yml).
+enableGitInfo = true
 
 # Tags only; Hugo's default categories stay off.
 [taxonomies]
