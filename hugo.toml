@@ -1,9 +1,10 @@
 baseURL = 'https://opanmustopah.com/'
 locale = 'en'
 title = 'Opan Mustopah'
-# disableKinds = ['taxonomy', 'term']
 enableRobotsTXT = true
-[taxonomy]
+
+# Tags only; Hugo's default categories stay off.
+[taxonomies]
   tag = 'tags'
 
 [params]
