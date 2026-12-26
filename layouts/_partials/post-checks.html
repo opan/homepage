@@ -1,0 +1,18 @@
+{{- /* Build-time writing checklist for posts (README "Writing checklist"). Prints
+   warnings in `hugo` / CI output; never fails the build. Drafts are skipped. */ -}}
+{{- if and (eq .Section "posts") .IsPage (not .Draft) -}}
+  {{- $f := .File.Path -}}
+  {{- if not .Params.description -}}
+    {{- warnf "post %s: no description (search snippet and link preview fall back to the opening lines)" $f -}}
+  {{- else if gt (len .Params.description) 160 -}}
+    {{- warnf "post %s: description is %d characters; search engines cut it around 155-160" $f (len .Params.description) -}}
+  {{- end -}}
+  {{- if not .Params.tags -}}
+    {{- warnf "post %s: no tags" $f -}}
+  {{- end -}}
+  {{- range .Params.tags -}}
+    {{- if ne . (lower .) -}}
+      {{- warnf "post %s: tag %q is not lowercase (tags must use one spelling)" $f . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

@@ -13,16 +13,32 @@ hugo --gc --minify    # build into public/
 
 ## Write
 
-- **Post:** `hugo new posts/my-post.md`, write Markdown, remove `draft: true`.
-  For a post with images, make a folder instead (`content/posts/my-post/index.md`
-  with the images next to it) and use `{{< figure src="photo.jpg" caption="…" >}}`.
-  Optional `description:` in the front matter is the link-preview text (defaults to the post's
-  opening lines). Add `lang: id` to posts written in Indonesian (sets `<html lang>`,
-  `og:locale` and the structured data's language). Posts end with share links (`layouts/_partials/share.html`).
+- **Post:** `hugo new content posts/my-post/index.md` (the folder holds any images;
+  use `{{< figure src="photo.jpg" caption="…" >}}`). It starts from `archetypes/posts.md`
+  with `description`, `tags` and a commented `lang: id`. Write Markdown, then remove
+  `draft: true`. `description:` is the search snippet and link-preview text (defaults to
+  the post's opening lines). `lang: id` sets `<html lang>`, `og:locale` and the structured
+  data's language for posts in Indonesian. Posts end with share links (`layouts/_partials/share.html`).
 - **Project:** add `content/projects/<name>/index.md` with `title`, `tagline`,
   `weight` (order), `live`, `repo`, `stack`, and a `cover.png` screenshot.
 - **About text:** `content/_index.md`. Avatar: `assets/images/avatar.jpg`.
 - **Contact address:** `[params.contact]` in `hugo.toml` (forwarded by Cloudflare Email Routing).
+
+## Writing checklist
+
+Before publishing a post:
+
+- [ ] `description:` of one or two sentences, under ~155 characters, saying what the reader gets.
+- [ ] A specific title: what the post is about, not a teaser.
+- [ ] Tags lowercase, reusing existing ones (see `/tags/`); one spelling per topic.
+- [ ] `lang: id` if the post is in Indonesian.
+- [ ] Link to related posts or project pages where it fits, and from older posts back to it.
+- [ ] After it is live: share it where people will see it. Links from other sites matter most
+  for search. Optionally request indexing for the URL in Search Console.
+
+`hugo` (and the CI build log) warns about published posts with no description, a description
+over 160 characters, no tags, or a tag that isn't lowercase (`layouts/_partials/post-checks.html`).
+Warnings never fail the build.
 
 ## Layout
 
