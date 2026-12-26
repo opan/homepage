@@ -2,6 +2,7 @@
 title: "Meninggal Di Indonesia Itu Mahal"
 date: 2026-12-23T15:02:50+07:00
 draft: false
+description: "Tiga kali kehilangan orang terdekat dalam dua tahun membuat saya sadar: dari ambulans, pemakaman, sampai tahlilan, meninggal di Indonesia itu mahal."
 tags: [opini, personal]
 lang: id
 ---
